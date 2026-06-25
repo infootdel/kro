@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Комплекс ОПУ — Картотека сюжетно-ролевых игр для детей с ЗПР</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Comfortaa:wght@400;500;700&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --primary:#5B52E0;
+  --primary-light:#7B74F0;
+  --primary-dark:#3F38B0;
+  --accent:#E8453C;
+  --accent2:#E8960A;
+  --accent3:#1BA39C;
+  --bg:#F5F4FA;
+  --card:#FFFFFF;
+  --text:#1A1833;
+  --text2:#3D3A5C;
+  --text3:#5C587A;
+  --shadow:0 4px 20px rgba(50,40,120,0.08);
+  --shadow-h:0 8px 36px rgba(50,40,120,0.15);
+  --r:16px;--rs:10px;
+  --t:0.3s cubic-bezier(.4,0,.2,1);
+  --s1:#D93636;--s1bg:#FFF0EF;
+  --s2:#D48B06;--s2bg:#FFF6E5;
+  --s3:#1BA39C;--s3bg:#E5F8F7;
+}
+
+html{scroll-behavior:smooth;}
+
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;min-height:100vh;overflow-x:hidden;}
+
+/* BG */
+.bg-d{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-d i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18;animation:bf 22s ease-in-out infinite alternate;}
+.bg-d i:nth-child(1){width:500px;height:500px;background:var(--primary);top:-8%;left:-4%;}
+.bg-d i:nth-child(2){width:420px;height:420px;background:var(--accent);top:45%;right:-6%;animation-delay:-8s;}
+.bg-d i:nth-child(3){width:360px;height:360px;background:var(--accent3);bottom:-4%;left:28%;animation-delay:-15s;}
+@keyframes bf{0%{transform:translate(0,0) scale(1)}50%{transform:translate(25px,-35px) scale(1.04)}100%{transform:translate(-15px,25px) scale(.97)}}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 20px;}
+
+/* HERO */
+.hero{text-align:center;padding:50px 20px 30px;position:relative;}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:7px 20px;border-radius:50px;font-size:.88rem;font-weight:700;letter-spacing:.4px;margin-bottom:18px;animation:fd .5s ease-out;}
+.hero h1{font-family:'Comfortaa',cursive;font-size:clamp(1.45rem,3.8vw,2.3rem);font-weight:700;background:linear-gradient(135deg,var(--primary-dark),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.45;margin-bottom:14px;animation:fd .6s ease-out .08s both;}
+.hero .sub{font-size:1.02rem;color:var(--text2);max-width:740px;margin:0 auto 22px;animation:fd .6s ease-out .16s both;}
+.hero .tags{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;animation:fd .6s ease-out .24s both;}
+.hero .tags span{background:var(--card);border:1px solid rgba(91,82,224,.12);padding:5px 14px;border-radius:50px;font-size:.84rem;color:var(--text2);font-weight:600;}
+@keyframes fd{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* STATS */
+.stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin-bottom:32px;padding:22px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);}
+.st-i{text-align:center;}
+.st-n{font-family:'Comfortaa',cursive;font-size:2.1rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.st-l{font-size:.84rem;color:var(--text2);font-weight:700;margin-top:2px;}
+
+/* NAV — sticky */
+.nav{display:flex;justify-content:center;gap:6px;padding:14px 0 30px;flex-wrap:wrap;position:sticky;top:0;z-index:50;background:rgba(245,244,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(91,82,224,.06);}
+.nav button{padding:10px 22px;border-radius:50px;border:2px solid transparent;background:var(--card);color:var(--text2);font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:var(--t);box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.nav button:hover{border-color:var(--primary-light);color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow);}
+.nav button.on{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border-color:transparent;box-shadow:0 4px 18px rgba(91,82,224,.28);}
+
+/* SECTION */
+.sec{display:none;animation:fi .35s ease-out;padding-bottom:20px;}
+.sec.on{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HEADER */
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:26px;}
+.sh .ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.sh h2{font-family:'Comfortaa',cursive;font-size:1.35rem;font-weight:700;color:var(--text);}
+.sh p{color:var(--text2);font-size:.92rem;margin-top:2px;}
+
+/* TOOLBAR */
+.tb{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px;}
+.sb{flex:1;min-width:220px;position:relative;}
+.sb input{width:100%;padding:12px 18px 12px 46px;border:2px solid rgba(91,82,224,.12);border-radius:50px;font-family:'Nunito',sans-serif;font-size:.95rem;background:var(--card);color:var(--text);transition:var(--t);}
+.sb input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(91,82,224,.1);}
+.sb .si{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:1.1rem;}
+.fb{display:flex;gap:6px;flex-wrap:wrap;}
+.fbtn{padding:9px 16px;border-radius:50px;border:2px solid;font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;transition:var(--t);background:transparent;}
+.fbtn.fa{border-color:var(--primary);color:var(--primary);}
+.fbtn.f1{border-color:var(--s1);color:var(--s1);}
+.fbtn.f2{border-color:var(--s2);color:var(--s2);}
+.fbtn.f3{border-color:var(--s3);color:var(--s3);}
+.fbtn.fa.on,.fbtn.fa:hover{background:var(--primary);color:#fff;}
+.fbtn.f1.on,.fbtn.f1:hover{background:var(--s1);color:#fff;}
+.fbtn.f2.on,.fbtn.f2:hover{background:var(--s2);color:#fff;}
+.fbtn.f3.on,.fbtn.f3:hover{background:var(--s3);color:#fff;}
+
+/* STAGE BLOCKS */
+.sb2{background:var(--card);border-radius:var(--r);margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden;transition:var(--t);border-left:5px solid transparent;}
+.sb2:hover{box-shadow:var(--shadow-h);}
+.sb2.e1{border-left-color:var(--s1);}
+.sb2.e2{border-left-color:var(--s2);}
+.sb2.e3{border-left-color:var(--s3);}
+.sth{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;transition:var(--t);user-select:none;}
+.sth:hover{background:rgba(91,82,224,.03);}
+.stt{display:flex;align-items:center;gap:14px;}
+.stn{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;color:#fff;flex-shrink:0;}
+.e1 .stn{background:linear-gradient(135deg,var(--s1),#F07070);}
+.e2 .stn{background:linear-gradient(135deg,var(--s2),#F0C040);}
+.e3 .stn{background:linear-gradient(135deg,var(--s3),#40D0C8);}
+.stt h3{font-size:1.02rem;font-weight:800;color:var(--text);}
+.stt .std{font-size:.85rem;color:var(--text2);margin-top:2px;}
+.sta{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(91,82,224,.07);transition:var(--t);font-size:1rem;color:var(--text3);}
+.sb2.open .sta{transform:rotate(180deg);background:rgba(91,82,224,.14);}
+.stb{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1);}
+.sb2.open .stb{max-height:4000px;}
+.stc{padding:0 22px 22px;}
+
+.tc{background:var(--bg);border-radius:var(--rs);padding:16px 18px;margin-bottom:12px;border-left:3px solid var(--primary-light);transition:var(--t);}
+.tc:hover{transform:translateX(4px);border-left-color:var(--primary);}
+.tc .th{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.tc .tn{background:var(--primary);color:#fff;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0;}
+.tc .tm{font-weight:700;font-size:.94rem;padding-top:3px;color:var(--text);}
+.tc .tl{font-size:.9rem;color:var(--text2);padding-left:38px;}
+.tc .tl li{margin-bottom:4px;margin-left:16px;color:var(--text2);}
+
+/* EXERCISE CARDS */
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;}
+.ec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:var(--t);position:relative;}
+.ec:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);}
+.ec.hid{display:none;}
+.ec-h{padding:16px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,.04);}
+.ec-n{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;color:#fff;flex-shrink:0;}
+.ec.e1 .ec-n{background:linear-gradient(135deg,var(--s1),#F07070);}
+.ec.e2 .ec-n{background:linear-gradient(135deg,var(--s2),#F0C040);}
+.ec.e3 .ec-n{background:linear-gradient(135deg,var(--s3),#40D0C8);}
+.ec-t{font-weight:800;font-size:.96rem;line-height:1.3;color:var(--text);flex:1;}
+.ec-st{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;}
+.ec.e1 .ec-st{background:var(--s1bg);color:var(--s1);}
+.ec.e2 .ec-st{background:var(--s2bg);color:var(--s2);}
+.ec.e3 .ec-st{background:var(--s3bg);color:var(--s3);}
+.ec-b{padding:14px 18px 18px;}
+.ec-l{font-size:.76rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.ec-g{font-size:.9rem;color:var(--text);margin-bottom:10px;font-weight:700;line-height:1.6;}
+.ec-d{font-size:.88rem;color:var(--text2);line-height:1.7;}
+.ec-ds{display:block;}
+.ec-df{display:none;}
+.ec.exp .ec-ds{display:none;}
+.ec.exp .ec-df{display:block;}
+.eb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 14px;border-radius:50px;background:rgba(91,82,224,.07);color:var(--primary);font-size:.82rem;font-weight:700;border:none;cursor:pointer;transition:var(--t);font-family:'Nunito',sans-serif;}
+.eb:hover{background:rgba(91,82,224,.14);}
+.ec-acts{display:none;flex-wrap:wrap;gap:8px;align-items:center;}
+.ec-acts button,.gp-acts button{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:50px;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;border:none;cursor:pointer;transition:var(--t);}
+.ec-acts .ba-p,.gp-acts .ba-p{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;}
+.ec-acts .ba-p:hover,.gp-acts .ba-p:hover{box-shadow:0 3px 14px rgba(91,82,224,.3);}
+.ec-acts .ba-s,.gp-acts .ba-s{background:var(--card);color:var(--primary);border:2px solid rgba(91,82,224,.18);}
+.ec-acts .ba-s:hover,.gp-acts .ba-s:hover{border-color:var(--primary);background:var(--primary);color:#fff;}
+.ec.exp .ec-acts{display:flex;}
+.gp-acts{display:none;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px dashed rgba(91,82,224,.15);margin-top:14px;}
+.gp.open .gp-acts{display:flex;}
+
+/* GAME PLANS */
+.gp{background:var(--card);border-radius:var(--r);margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden;transition:var(--t);}
+.gp:hover{box-shadow:var(--shadow-h);}
+.gph{padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:16px;transition:var(--t);}
+.gph:hover{background:rgba(91,82,224,.03);}
+.gpi{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+.gpi.gf{background:linear-gradient(135deg,#FF6B6B20,#FF6B6B10);}
+.gpi.gb{background:linear-gradient(135deg,#FFA94020,#FFA94010);}
+.gpi.gp2{background:linear-gradient(135deg,#6C63FF20,#6C63FF10);}
+.gpi.gs{background:linear-gradient(135deg,#36CFC920,#36CFC910);}
+.gpi.gst{background:linear-gradient(135deg,#FF8C6920,#FF8C6910);}
+.gp-i h3{font-size:1.02rem;font-weight:800;color:var(--text);}
+.gp-i{flex:1;}
+.gp-i .gpg{font-size:.88rem;color:var(--text2);margin-top:3px;}
+.gpa{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(91,82,224,.07);transition:var(--t);font-size:1rem;color:var(--text3);flex-shrink:0;}
+.gp.open .gpa{transform:rotate(180deg);background:rgba(91,82,224,.14);}
+.gpb{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1);}
+.gp.open .gpb{max-height:3000px;}
+.gpc{padding:0 22px 22px;}
+.sl{list-style:none;counter-reset:step;}
+.sl li{counter-increment:step;position:relative;padding:14px 18px 14px 58px;background:var(--bg);border-radius:var(--rs);margin-bottom:10px;font-size:.9rem;color:var(--text2);transition:var(--t);line-height:1.7;}
+.sl li:hover{transform:translateX(4px);}
+.sl li::before{content:counter(step);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;}
+.sl li strong{color:var(--text);}
+
+/* THEORY */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+.tk{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);transition:var(--t);border-top:4px solid transparent;}
+.tk:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);}
+.tk:nth-child(1){border-top-color:var(--s1);}
+.tk:nth-child(2){border-top-color:var(--s2);}
+.tk:nth-child(3){border-top-color:var(--s3);}
+.tk h3{font-size:1.02rem;font-weight:800;margin-bottom:10px;color:var(--text);}
+.tk p{font-size:.9rem;color:var(--text2);line-height:1.75;}
+
+.bib{margin-top:28px;background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);}
+.bib h3{font-family:'Comfortaa',cursive;margin-bottom:14px;font-size:1.02rem;color:var(--text);}
+.bib ol{padding-left:20px;font-size:.88rem;color:var(--text2);line-height:2;}
+
+/* NO RESULTS */
+.nr{text-align:center;padding:50px 20px;color:var(--text2);display:none;}
+.nr h3{font-size:1.15rem;margin-bottom:6px;color:var(--text);}
+
+/* FIXED BUTTONS */
+.fab-up{position:fixed;bottom:22px;right:22px;z-index:100;width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--primary);border:2px solid rgba(91,82,224,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:var(--t);opacity:0;pointer-events:none;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.fab-up.vis{opacity:1;pointer-events:all;}
+.fab-up:hover{background:var(--primary);color:#fff;}
+
+footer{text-align:center;padding:36px 20px 80px;color:var(--text2);font-size:.86rem;}
+footer p:last-child{margin-top:4px;font-size:.82rem;}
+
+/* LOADING */
+.ld{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#5B52E0,#7B74F0);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .45s ease,visibility .45s ease;}
+.ld.off{opacity:0;visibility:hidden;pointer-events:none;}
+.ls{width:44px;height:44px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lt{color:#fff;font-weight:700;font-size:1.05rem;}
+
+/* PRINT */
+@media print{
+  .bg-d,.nav,.tb,.ld,.fab-up{display:none!important;}
+  .ec-acts,.gp-acts{display:block!important;margin-top:14px;padding-top:12px;border-top:1px dashed #bbb;}
+  body{background:#fff;}
+  .sec{display:block!important;page-break-inside:avoid;}
+  .stb,.gpb{max-height:none!important;overflow:visible!important;}
+  .ec.hid{display:block!important;}
+  .ec-df{display:block!important;}
+  .ec-ds{display:none!important;}
+  .nr{display:none!important;}
+  .wrap{max-width:100%;}
+  .eg{grid-template-columns:1fr;}
+  *{color:#000!important;background:transparent!important;box-shadow:none!important;border-color:#ccc!important;}
+  .ec-n,.stn,.sl li::before,.sta,.gpa{background:#555!important;color:#fff!important;}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{padding:36px 10px 20px;}
+  .hero h1{font-size:1.3rem;}
+  .nav{gap:4px;padding-left:10px;padding-right:10px;}
+  .nav button{padding:8px 12px;font-size:.78rem;}
+  .eg{grid-template-columns:1fr;}
+  .stats{gap:20px;padding:16px;}
+  .st-n{font-size:1.6rem;}
+  .tb{flex-direction:column;}
+  .sb{min-width:100%;}
+  .tg{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="ld" id="ld"><div class="ls"></div><div class="lt">Загрузка картотеки...</div></div>
+
+<div class="bg-d"><i></i><i></i><i></i></div>
+
+<div class="wrap">
+
+<header class="hero" id="top">
+  <div class="h-badge">&#127891; Практический продукт ВКР</div>
+  <h1>Комплекс организационно-педагогических условий развития игровой деятельности детей старшего дошкольного возраста с ЗПР посредством сюжетно-ролевых игр</h1>
+  <p class="sub">Интерактивная картотека для педагогов, родителей и студентов &mdash; систематизированная поэтапная работа, 24 коррекционных игровых упражнения и 5 планов сюжетно-ролевых игр</p>
+  <div class="tags">
+    <span>&#128218; Специальность 44.02.04</span>
+    <span>&#128100; Помаркова Е.Е.</span>
+    <span>&#127979; ЮУрГГПУ, 2026</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="st-i"><div class="st-n" data-target="3">0</div><div class="st-l">Этапа работы</div></div>
+  <div class="st-i"><div class="st-n" data-target="10">0</div><div class="st-l">Задач формирования</div></div>
+  <div class="st-i"><div class="st-n" data-target="24">0</div><div class="st-l">Упражнений</div></div>
+  <div class="st-i"><div class="st-n" data-target="5">0</div><div class="st-l">Сюжетно-ролевых игр</div></div>
+</div>
+
+<nav class="nav" id="nav">
+  <button class="on" data-s="stages">&#128220; Этапы работы</button>
+  <button data-s="exercises">&#127922; Упражнения</button>
+  <button data-s="games">&#127917; Игры</button>
+  <button data-s="theory">&#128218; Теория</button>
+</nav>
+
+<!-- ============ ЭТАПЫ ============ -->
+<div class="sec on" id="sec-stages">
+  <div class="sh">
+    <div class="ic" style="background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;">&#128220;</div>
+    <div><h2>Систематизированная поэтапная работа</h2><p>10 задач по формированию сюжетно-ролевой игры (по Н.Я. Михайленко)</p></div>
+  </div>
+
+  <div class="sb2 e1 open">
+    <div class="sth" onclick="tglSt(this)">
+      <div class="stt"><div class="stn">1</div><div><h3>Формирование базовых компонентов игры</h3><div class="std">5 задач &mdash; создание предпосылок игровой деятельности</div></div></div>
+      <div class="sta">&#9660;</div>
+    </div>
+    <div class="stb"><div class="stc">
+      <div class="tc"><div class="th"><div class="tn">1</div><div class="tm">Создание у детей положительного отношения к игрушкам</div></div><div class="tl"><ul><li>Приёмы создания положительного отношения к игрушкам</li><li>Приёмы формирования положительного эмоционального отношения к игровой деятельности</li><li>Демонстрация эталонов отношений к игре и игрушкам</li></ul></div></div>
+      <div class="tc"><div class="th"><div class="tn">2</div><div class="tm">Привлечение внимания к различным способам действий с игрушкой</div></div><div class="tl"><ul><li>Приёмы привлечения внимания к игрушкам</li><li>Демонстрация заинтересованного, окрашенного положительными эмоциями отношения к игрушкам</li><li>Поручения в подборе игрушек, их расстановке и др.</li></ul></div></div>
+      <div class="tc"><div class="th"><div class="tn">3</div><div class="tm">Формирование специфических игровых действий</div></div><div class="tl"><ul><li>Приёмы целенаправленного знакомства детей с системой игровых действий</li><li>Приёмы формирования игровых действий, моделирующих реальные действия взрослых</li><li>Наблюдение за реальными действиями взрослых</li><li>Приёмы обучения развёрнутым игровым действиям, состоящим из ряда операций</li><li>Приёмы обучения вербализации каждой операции, цепочек действий и последовательности</li></ul></div></div>
+      <div class="tc"><div class="th"><div class="tn">4</div><div class="tm">Формирование целостной схемы взаимодействия</div></div><div class="tl"><ul><li>Демонстрация целостной системы взаимодействия</li><li>Приёмы организации совместной игры со сверстниками в русле предметной деятельности</li></ul></div></div>
+      <div class="tc"><div class="th"><div class="tn">5</div><div class="tm">Формирование действий замещения</div></div><div class="tl"><ul><li>Приёмы формирования игрового действия с предметом-заместителем</li><li>Приёмы, стимулирующие оречевление процесса игрового переименования и действий в соответствии с новым именем предмета</li></ul></div></div>
+    </div></div>
+  </div>
+
+  <div class="sb2 e2">
+    <div class="sth" onclick="tglSt(this)">
+      <div class="stt"><div class="stn">2</div><div><h3>Развитие самостоятельности в игре</h3><div class="std">3 задачи &mdash; планирование, речевое опосредование, ролевое поведение</div></div></div>
+      <div class="sta">&#9660;</div>
+    </div>
+    <div class="stb"><div class="stc">
+      <div class="tc"><div class="th"><div class="tn">6</div><div class="tm">Обучение планированию игры</div></div><div class="tl"><ul><li>Приёмы формирования умений формулировать план-замысел сюжетной игры</li><li>Приёмы работы по выработке умений строить алгоритмы различных видов деятельности</li></ul></div></div>
+      <div class="tc"><div class="th"><div class="tn">7</div><div class="tm">Развитие речевого опосредования деятельности</div></div><div class="tl"><ul><li>Приёмы стимулирования формулирования в речевом плане цели деятельности</li><li>Приёмы стимулирования обязательного проговаривания способов и средств деятельности</li><li>Приёмы стимулирования оречевления совершаемых действий</li></ul></div></div>
+      <div class="tc"><div class="th"><div class="tn">8</div><div class="tm">Овладение ролевым поведением</div></div><div class="tl"><ul><li>Приёмы построения совместной игры со сверстником</li><li>Приёмы стимулирования перехода от действий с игрушками на взаимодействие с партнёром-взрослым</li><li>Приёмы вовлечения в инициированный взрослым ролевой диалог</li></ul></div></div>
+    </div></div>
+  </div>
+
+  <div class="sb2 e3">
+    <div class="sth" onclick="tglSt(this)">
+      <div class="stt"><div class="stn">3</div><div><h3>Обогащение и творчество в игре</h3><div class="std">2 задачи &mdash; обогащение содержания, развитие речевого творчества</div></div></div>
+      <div class="sta">&#9660;</div>
+    </div>
+    <div class="stb"><div class="stc">
+      <div class="tc"><div class="th"><div class="tn">9</div><div class="tm">Обогащение тематического содержания игр</div></div><div class="tl"><ul><li>Приёмы обучения комбинированию разнообразных событий</li><li>Приёмы согласования в общем сюжете индивидуальных замыслов</li></ul></div></div>
+      <div class="tc"><div class="th"><div class="tn">10</div><div class="tm">Развитие речевого творчества</div></div><div class="tl"><ul><li>Приёмы совместного сюжетосложения</li><li>Приёмы оречевления новых ролей</li></ul></div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ УПРАЖНЕНИЯ ============ -->
+<div class="sec" id="sec-exercises">
+  <div class="sh">
+    <div class="ic" style="background:linear-gradient(135deg,var(--accent),#F07070);color:#fff;">&#127922;</div>
+    <div><h2>Комплекс коррекционных игровых упражнений</h2><p>24 упражнения, распределённых по 3 этапам формирования сюжетно-ролевой игры</p></div>
+  </div>
+  <div class="tb">
+    <div class="sb"><span class="si">&#128269;</span><input type="text" id="exQ" placeholder="Поиск по названию, цели или содержанию..." oninput="applyF()"></div>
+    <div class="fb">
+      <button class="fbtn fa on" onclick="setStage(0,this)">&#127919; Все</button>
+      <button class="fbtn f1" onclick="setStage(1,this)">&#128308; Этап 1</button>
+      <button class="fbtn f2" onclick="setStage(2,this)">&#128992; Этап 2</button>
+      <button class="fbtn f3" onclick="setStage(3,this)">&#128994; Этап 3</button>
+    </div>
+  </div>
+  <div class="nr" id="nr"><h3>&#128533; Ничего не найдено</h3><p>Попробуйте изменить поисковый запрос</p></div>
+  <div class="eg" id="eg">
+
+    <div class="ec e1" data-st="1" data-q="маленькая маша обучение совершенствование самостоятельных игровых действий комментирование кукла">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">1</div><div class="ec-t">&laquo;Маленькая Маша&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Обучение совершенствованию самостоятельных игровых действий и их комментированию</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Педагог предлагает ребёнку поиграть с куклой, объясняя ей все действия...</span><div class="ec-df">Педагог предлагает ребёнку поиграть с куклой, но поскольку она маленькая и ничего не умеет, необходимо объяснять ей, что ребёнок будет делать вместе с куклой. Ребёнок учится самостоятельно совершать игровые действия и вслух их комментировать, что способствует развитию речевого опосредования деятельности.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest(&#39;.ec&#39;))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest(&#39;.ec&#39;))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e1" data-st="1" data-q="покажи назови формирование специфических игровых действий персонаж назвать">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">2</div><div class="ec-t">&laquo;Покажи и назови&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Формирование специфических игровых действий</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Педагог предлагает произвести действия, соответствующие персонажу, и назвать их...</span><div class="ec-df">Педагог предлагает произвести действия, соответствующие тому или иному персонажу, назвать их, называет различные действия, указывает на персонаж, дети рассказывают о характеризующих его действиях. Упражнение формирует понимание связи между ролью и характерными для неё действиями.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e1" data-st="1" data-q="лови бросай формирование специфических игровых действий мяч персонаж обобщённые">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">3</div><div class="ec-t">&laquo;Лови &ndash; бросай&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Формирование специфических игровых действий</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Педагог бросает мяч, называет персонажа &mdash; ребёнок ловит и называет действие...</span><div class="ec-df">Педагог бросает мяч и называет персонаж, ребёнок ловит мяч и называет действие, производимое этим персонажем. Особое внимание уделяется формированию обобщённых действий, что способствует развитию способности переносить известные способы действия в новые игровые ситуации.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e1" data-st="1" data-q="мостик развитие коммуникация участники игра курочка цыплятки ручей">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">4</div><div class="ec-t">&laquo;Мостик&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Развитие способности к коммуникации с другими участниками игры</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Совместное преодоление &laquo;мостика&raquo; через ручей с ролями &laquo;мама-курица&raquo; и &laquo;цыплятки&raquo;...</span><div class="ec-df">Педагог кладёт на пол узкую полоску бумаги длиной 1 метр и объясняет: &laquo;Я &mdash; мама курочка, а вы &mdash; мои цыплятки. Нам вместе надо перейти по мостику через ручей и не упасть в воду.&raquo; Дети строятся друг за другом. Педагог берёт одного ребёнка за руку и проходит с ним по мостику. Потом это же делает следующий ребёнок, выступая в роли &laquo;мамы-курицы&raquo;. В конце детям предлагается рассказать, что и как они делали, а самое главное &mdash; зачем.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e1" data-st="1" data-q="ладошки воображение образ схематический изображение предмет дерево птицы бабочка обвести краски">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">5</div><div class="ec-t">&laquo;На что похожи наши ладошки&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Создание в воображении образов на основе схематического изображения</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Обвести ладошки и придумать, на что они похожи &mdash; дерево, птицы, бабочка...</span><div class="ec-df">Педагог предлагает детям обвести красками или карандашами собственную ладошку (или две) и придумать, пофантазировать &laquo;Что это может быть?&raquo; (дерево, птицы, бабочка и т.д.). Можно предложить создать рисунок на основе обведённых ладошек. Развивает воображение на основе восприятия схематических изображений.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e1" data-st="1" data-q="волшебные кляксы образ малоструктурированный изображение краска лист">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">6</div><div class="ec-t">&laquo;Волшебные кляксы&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Создание образа из малоструктурированных изображений; нахождение сходства с реальными образами</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Капнуть краску, сложить лист &mdash; увидеть в кляксе знакомый образ...</span><div class="ec-df">Педагог предлагает капнуть любую краску на середину листа и сложить лист пополам. Получились различные кляксы, необходимо увидеть в своей кляксе, на что она похожа или на кого. Упражнение развивает воображение на основе восприятия, учит создавать образы из неопределённых стимулов.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e1" data-st="1" data-q="что это такое заместитель предметы воображение образы круг полоска цвет">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">7</div><div class="ec-t">&laquo;Что это такое?&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Создание в воображении новых образов на основе восприятия заместителей предметов</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Цветные круги и полоски &mdash; на что они похожи? Ответы не повторяются...</span><div class="ec-df">Используются круги разных цветов, полоски разной длины. Дети встают в круг. Педагог показывает один из цветных кругов, кладёт его в центр и предлагает рассказать, на что он похож. Ответы не должны повторять друг друга. Упражнение формирует действие замещения, развивает воображение и вариативность мышления.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e1" data-st="1" data-q="что бывает геометрические формы воображение образы кубик дом стол табурет">
+      <span class="ec-st">Этап 1</span><div class="ec-h"><div class="ec-n">8</div><div class="ec-t">&laquo;Что бывает такое?&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Создание в воображении новых образов на основе восприятия геометрических форм</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Геометрические фигуры &mdash; что бывает такой формы? Дом, стол, табурет...</span><div class="ec-df">Необходимый инвентарь: разные геометрические фигуры, объёмные или вырезанные из бумаги. Педагог показывает детям фигуру, например, кубик, и спрашивает: &laquo;Что бывает такой формы?&raquo; (дом, стол, табурет и др.). Развивает воображение и умение соотносить геометрические формы с реальными объектами.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="похоже воображение образ схематический карточки фигуры лото геометрические">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">9</div><div class="ec-t">&laquo;На что это похоже?&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Создание в воображении образов предметов по их схематическому изображению</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Необычное лото: найти сочетания геометрических фигур на карточках...</span><div class="ec-df">Материал: карточки с формами и 30 карточек с конкретными изображениями предметов. Педагог раздаёт по 2&ndash;4 карточки с фигурами, просит назвать все геометрические фигуры, затем предлагает отыскать на картинках те сочетания фигур, которые встречаются на их карточках.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="весёлое соревнование многое из одного фигуры карандаш предмет животное растение">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">10</div><div class="ec-t">&laquo;Весёлое соревнование&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Учить создавать многое из одного</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Одни и те же фигуры &mdash; превратить в разные предметы, животных, растения...</span><div class="ec-df">Материал: листы бумаги, на которых изображены несколько раз одни и те же фигуры. Педагог сообщает, что всё это можно с помощью карандашей превратить в какой-нибудь предмет, животное, растение или часть их. Развивает воссоздающее воображение и креативность.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="угадайка моделирование целостный образ схематический символ загадка">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">11</div><div class="ec-t">&laquo;Угадайка&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Моделирование целостного образа по схематическому изображению</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Символы на картинках &mdash; кто догадается, что изображено?</span><div class="ec-df">На картинках нарисованы ответы на вопрос-загадку &laquo;Что это такое?&raquo;. Показывая символ, педагог спрашивает: &laquo;Кто догадался, что здесь изображено?&raquo;. Развивает способность восстанавливать целостный образ по частичным, схематическим элементам.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="использование предметов воссоздающее воображение изображение способы употребление">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">12</div><div class="ec-t">&laquo;Использование предметов&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Развитие воссоздающего воображения по изображению</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Картинки с предметами &mdash; перечислить все возможные способы использования...</span><div class="ec-df">Педагог рассматривает с детьми картинки с изображением знакомых предметов и предлагает перечислить все возможные способы употребления данного предмета, которые они знают и могут вообразить. Развивает гибкость мышления и нестандартность подходов.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="преобразование предметов воображение гибкость мышление комбинаторика функции">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">13</div><div class="ec-t">&laquo;Преобразование предметов&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Развитие воображения, гибкости мышления, навыков комбинаторики</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Усовершенствовать предмет, добавив функции и соединив с другими...</span><div class="ec-df">Педагог предлагает усовершенствовать предметы, добавляя к ним новые функции и соединяя их с другими предметами. За один раз обыгрывается только один предмет, близкий по обсуждаемой теме. Развивает творческое воображение и комбинаторные способности.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="противоположные свойства сравнивать обобщать отличительные признаки вариативность мышление">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">14</div><div class="ec-t">&laquo;Предметы с противоположными свойствами&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Сравнение, обобщение, нахождение отличительных признаков; вариативность мышления</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Назвать предметы с противоположными свойствами заданному...</span><div class="ec-df">Педагог называет предмет (дом, лес, молоток, туфли и др.) и предлагает назвать как можно больше предметов, обладающих свойствами, противоположными данному. Развивает анализ, сравнение и вариативность мышления.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="новое применение знакомые предметы тарелка кастрюля полотенце скатерть аквариум костюм">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">15</div><div class="ec-t">&laquo;Новое применение&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Придумывание нового применения знакомым предметам</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Тарелка &mdash; аквариум, скатерть &mdash; костюм! Придумать нестандартное применение...</span><div class="ec-df">Педагог напоминает, для чего нужна тарелка, кастрюля, полотенце, скатерть. Но эти предметы можно использовать не по прямому назначению: в кастрюле можно устроить аквариум, из скатерти получится костюм. Предлагает придумать новое применение носовому платку, столовой ложке и т.д.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e2" data-st="2" data-q="что может быть признаки слова гладкий чёрный тихий тёмный тяжёлый шумный светлый лёгкий блестящий">
+      <span class="ec-st">Этап 2</span><div class="ec-h"><div class="ec-n">16</div><div class="ec-t">&laquo;Что может быть таким?&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Подбор слов, ориентируясь на заданные признаки</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Подобрать предметы с тремя заданными признаками...</span><div class="ec-df">Педагог предлагает назвать предметы, обладающие тремя признаками (гладкий, чёрный, тихий; тёмный, тяжёлый, шумный; светлый, лёгкий, блестящий). Развивает аналитическое мышление, словарный запас и умение оперировать несколькими параметрами одновременно.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="значило абстракции смысловые содержания символы знаки карточки расшифровать">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">17</div><div class="ec-t">&laquo;Что бы это значило?&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Домысливание смысловых содержаний абстракций, приписывание им произвольного значения</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">24 сложносимволических знака &mdash; расшифровать и придумать значения...</span><div class="ec-df">Материал: набор из 24 сложносимволических знаков на карточках. Педагог предлагает посмотреть и расшифровать символы. Дети находят или домысливают смысловые содержания абстракций, приписывают им произвольное значение, отталкиваясь от любых внешних признаков. Развивает творческое воображение.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="образы абстракции смысловые содержания окружность ассоциации внешний признак">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">18</div><div class="ec-t">&laquo;Образы&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Домысливание смысловых содержаний абстракций, приписывание произвольного значения</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Окружность внутри окружности &mdash; каждый видит своё. Не останавливаться на одном ответе...</span><div class="ec-df">На листе нарисована одна окружность, а внутри неё другая, диаметром в два раза меньше. Педагог спрашивает у каждого ребёнка, что он видит. У всех найдутся свои ассоциации. Главное &mdash; не останавливаться на одном варианте ответа. Развивает продуктивное воображение и речевое творчество.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="почему произошло невероятные события следствия причины лампочка птицы дерево">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">19</div><div class="ec-t">&laquo;Почему это произошло?&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Придумывание следствий невероятных событий</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Почему погасли все лампочки? Почему дерево облеплено птицами? Множество причин!</span><div class="ec-df">Педагог предлагает назвать как можно больше возможных причин: во всём доме погасли все электрические лампочки; стоящее во дворе дерево облеплено птицами. Развивает причинное мышление, воображение и способность генерировать множество гипотез.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="рассыпался горох точки целостный образ узор соединить изображение">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">20</div><div class="ec-t">&laquo;Рассыпался горох&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Соединение отдельных деталей в целостный образ</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Хаотичные точки на листе &mdash; соединить в изображение или узор...</span><div class="ec-df">На листе бумаги хаотично расположены точки. Педагог предлагает соединить рассыпанные точки так, чтобы получилось чьё-либо изображение или узор. Развивает синтетическое воображение &mdash; умение создавать целостный образ из разрозненных элементов.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="история старого чайник составление историй заданная тема рассказ повествование">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">21</div><div class="ec-t">&laquo;История старого чайника&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Развитие воображения при составлении историй на заданную тему</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Что может поведать о своей жизни старый чайник? Дети придумывают истории...</span><div class="ec-df">Педагог задаёт вопрос: &laquo;Что может поведать о своей жизни старый чайник?&raquo; Дети придумывают различные истории. Развивает речевое творчество и способность к эмпатии с неодушевлёнными объектами.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="выложи карты стол коллективный сказка рассказ карточки картинки панно иллюстрация">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">22</div><div class="ec-t">&laquo;Выложи карты на стол&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Развитие воображения при составлении коллективной сказки</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Колода карт с картинками &mdash; каждый вытаскивает карту и продолжает коллективный рассказ...</span><div class="ec-df">Педагог предлагает придумать коллективный рассказ с помощью специальной колоды карт с наклеенными картинками. Первый ребёнок вытаскивает карту и начинает рассказ. Следующий ребёнок вытаскивает новую карту и продолжает. В результате получается длинное панно-иллюстрация коллективного рассказа.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="что произойдёт причинно-следственные связи следствия события карандаш варенье">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">23</div><div class="ec-t">&laquo;Что произойдёт?&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Установление причинно-следственных связей, варианты следствий одного события</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Девочка уронила карандаш. Разбили банку варенья. Что будет дальше?</span><div class="ec-df">Педагог предлагает придумать как можно больше событий, которые могут произойти из-за названного события: девочка уронила карандаш на пол; на улице кто-то разбил банку варенья и др. Развивает причинно-следственное мышление и прогнозирование.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+    <div class="ec e3" data-st="3" data-q="книга необычные животные трансформировать характеристики оригинальность гибкость клички способности">
+      <span class="ec-st">Этап 3</span><div class="ec-h"><div class="ec-n">24</div><div class="ec-t">&laquo;Если бы я писал книгу&raquo;</div></div>
+      <div class="ec-b"><div class="ec-l">Цель</div><div class="ec-g">Трансформация характеристик знакомых объектов; невербальная оригинальность и гибкость</div><div class="ec-l">Содержание</div><div class="ec-d"><span class="ec-ds">Придумать истории о необычных животных с уникальными способностями и кличками...</span><div class="ec-df">Педагог предлагает детям представить, что они сочиняют истории о необычных животных. Просит изменить животных так, чтобы они стали необычными и обладали уникальными способностями. Дать животным клички, отображающие новые способности. Развивает творческое воображение и невербальную оригинальность.</div></div><button class="eb" onclick="tglE(this)">&#9660; Подробнее</button><div class="ec-acts"><button class="ba-p" onclick="printCard(this.closest('.ec'))">&#128424; Печать карточки</button><button class="ba-s" onclick="saveCard(this.closest('.ec'))">&#128190; Сохранить</button></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ ИГРЫ ============ -->
+<div class="sec" id="sec-games">
+  <div class="sh">
+    <div class="ic" style="background:linear-gradient(135deg,var(--accent3),#40D0C8);color:#fff;">&#127917;</div>
+    <div><h2>Планы проведения сюжетно-ролевых игр</h2><p>5 подробных планов с целями, этапами работы и ситуациями для обыгрывания</p></div>
+  </div>
+
+  <div class="gp">
+    <div class="gph" onclick="tglG(this)">
+      <div class="gpi gf">&#128106;</div>
+      <div class="gp-i"><h3>Сюжетно-ролевая игра &laquo;Семья&raquo;</h3><div class="gpg">Формирование игрового замысла, игрового сюжета, распределение ролей</div></div>
+      <div class="gpa">&#9660;</div>
+    </div>
+    <div class="gpb"><div class="gpc"><ol class="sl">
+      <li><strong>Беседа о семье:</strong> педагог предлагает детям вспомнить и создать в игре быт их семьи.</li>
+      <li><strong>Организация постройки дома:</strong> дети строят дом из имеющегося материала (кубы, стульчики, скамейки); педагог помогает распределять роли &mdash; кто чем будет заниматься, при необходимости подсказывает.</li>
+      <li><strong>Обустройство дома:</strong> дети вносят предметы и игрушки; педагог подсказывает необходимость тех или иных предметов, помогает использовать предметы-заместители.</li>
+      <li><strong>Обыгрывание ситуаций:</strong> родители на работе, пришли гости, день рождения у бабушки и др. Педагог помогает распределять роли, поощряет самостоятельность.</li>
+      <li><strong>Обсуждение игры:</strong> педагог обсуждает с детьми как всё прошло, хвалит и объясняет, чем можно было разнообразить игру.</li>
+    </ol><div class="gp-acts"><button class="ba-p" onclick="printCard(this.closest('.gp'))">&#128424; Печать плана игры</button><button class="ba-s" onclick="saveCard(this.closest('.gp'))">&#128190; Сохранить</button></div></div></div>
+  </div>
+
+  <div class="gp">
+    <div class="gph" onclick="tglG(this)">
+      <div class="gpi gb">&#127874;</div>
+      <div class="gp-i"><h3>Сюжетно-ролевая игра &laquo;День рождения&raquo;</h3><div class="gpg">Формирование умений взятия на себя роли и развитие ролевого диалога</div></div>
+      <div class="gpa">&#9660;</div>
+    </div>
+    <div class="gpb"><div class="gpc"><ol class="sl">
+      <li><strong>Беседа о том, как дети отмечали свой день рождения.</strong></li>
+      <li><strong>Планирование игры:</strong> педагог предлагает детям самим организовать игру &mdash; составить план, распределить роли, организовать пространство.</li>
+      <li><strong>Организация игры:</strong> выбор именинника, обдумывание подарков; педагог помогает использовать предметы-заместители (торт, украшения стола и др.).</li>
+      <li><strong>Обыгрывание ситуаций:</strong> &laquo;Как мы будем поздравлять? Что пожелаем? Что подарим?&raquo; &mdash; педагог помогает развёртывать ролевой диалог.</li>
+      <li><strong>Обсуждение игры:</strong> педагог обсуждает с детьми как всё прошло, хвалит и объясняет, чем можно было разнообразить игру.</li>
+    </ol><div class="gp-acts"><button class="ba-p" onclick="printCard(this.closest('.gp'))">&#128424; Печать плана игры</button><button class="ba-s" onclick="saveCard(this.closest('.gp'))">&#128190; Сохранить</button></div></div></div>
+  </div>
+
+  <div class="gp">
+    <div class="gph" onclick="tglG(this)">
+      <div class="gpi gp2">&#128236;</div>
+      <div class="gp-i"><h3>Сюжетно-ролевая игра &laquo;Почта&raquo;</h3><div class="gpg">Развитие устойчивости в подчинении игровым правилам; создание игровой обстановки, выстраивание взаимодействия</div></div>
+      <div class="gpa">&#9660;</div>
+    </div>
+    <div class="gpb"><div class="gpc"><ol class="sl">
+      <li><strong>Беседа о работе почты:</strong> кто работает на почте, в чём заключается их работа, рассматривание фотографий.</li>
+      <li><strong>Планирование игры:</strong> педагог предлагает детям самим организовать игру &mdash; составить план, распределить роли, организовать пространство.</li>
+      <li><strong>Обустройство почты:</strong> дети вносят нужные предметы и игрушки; педагог помогает использовать предметы-заместители.</li>
+      <li><strong>Обыгрывание ситуаций:</strong> дети рисуют рисунки, складывают в конверты, формируют посылки и др.</li>
+      <li><strong>Обсуждение игры:</strong> педагог обсуждает результаты, выбирают почтальона, который вечером будет раздавать письма и посылки родителям.</li>
+    </ol><div class="gp-acts"><button class="ba-p" onclick="printCard(this.closest('.gp'))">&#128424; Печать плана игры</button><button class="ba-s" onclick="saveCard(this.closest('.gp'))">&#128190; Сохранить</button></div></div></div>
+  </div>
+
+  <div class="gp">
+    <div class="gph" onclick="tglG(this)">
+      <div class="gpi gs">&#127979;</div>
+      <div class="gp-i"><h3>Сюжетно-ролевая игра &laquo;Школа&raquo;</h3><div class="gpg">Принятие социальных ролей (учитель, ученик, директор), ролевой диалог, предметы-заместители, игровые правила</div></div>
+      <div class="gpa">&#9660;</div>
+    </div>
+    <div class="gpb"><div class="gpc"><ol class="sl">
+      <li><strong>Беседа о школе:</strong> кто работает, чем занимаются ученики, какие есть правила (звонки, уроки, перемены). Рассматривание иллюстраций.</li>
+      <li><strong>Планирование:</strong> распределение ролей (учитель, ученики, директор, дежурный). Обсуждение расписания (математика, чтение, рисование, физкультура).</li>
+      <li><strong>Обустройство класса:</strong> из стульев, столов, кубиков создают класс: парты, доска. Книжки &mdash; учебники, листы бумаги &mdash; тетради.</li>
+      <li><strong>Обыгрывание ситуаций:</strong> &laquo;Звонок на урок&raquo;, &laquo;Учитель объясняет тему&raquo;, &laquo;Ученик у доски&raquo;, &laquo;Перемена&raquo;, &laquo;Директор заходит на проверку&raquo;.</li>
+      <li><strong>Обсуждение игры:</strong> что получилось, что было интересным, какие роли удались лучше всего. Отмечаются успехи каждого.</li>
+    </ol><div class="gp-acts"><button class="ba-p" onclick="printCard(this.closest('.gp'))">&#128424; Печать плана игры</button><button class="ba-s" onclick="saveCard(this.closest('.gp'))">&#128190; Сохранить</button></div></div></div>
+  </div>
+
+  <div class="gp">
+    <div class="gph" onclick="tglG(this)">
+      <div class="gpi gst">&#127959;</div>
+      <div class="gp-i"><h3>Сюжетно-ролевая игра &laquo;Строители&raquo;</h3><div class="gpg">Развёрнутый игровой замысел, предметы-заместители, распределение обязанностей, профессиональные действия строителей</div></div>
+      <div class="gpa">&#9660;</div>
+    </div>
+    <div class="gpb"><div class="gpc"><ol class="sl">
+      <li><strong>Беседа о строительных профессиях:</strong> архитектор, прораб, каменщик, крановщик, шофёр, маляр. Рассматривание картинок со стройкой.</li>
+      <li><strong>Планирование:</strong> что строить (дом, гараж, мост, площадка). Распределение ролей: прораб, водитель, каменщик, маляр и т.д.</li>
+      <li><strong>Обустройство площадки:</strong> крупный конструктор, кубики, бруски, коробки &mdash; строительные материалы. Из стульев &mdash; техника (машина, кран). Педагог помогает с предметами-заместителями.</li>
+      <li><strong>Обыгрывание ситуаций:</strong> &laquo;Прораб ставит задачу&raquo;, &laquo;Подвоз кирпичей&raquo;, &laquo;Не хватает материалов&raquo;, &laquo;Ошибка в чертеже&raquo;, &laquo;Обеденный перерыв&raquo;.</li>
+      <li><strong>Обсуждение игры:</strong> что удалось построить, как работала команда, кто был самым ответственным. Похвала за творчество и нестандартное использование предметов.</li>
+    </ol><div class="gp-acts"><button class="ba-p" onclick="printCard(this.closest('.gp'))">&#128424; Печать плана игры</button><button class="ba-s" onclick="saveCard(this.closest('.gp'))">&#128190; Сохранить</button></div></div></div>
+</div>
+
+<!-- ============ ТЕОРИЯ ============ -->
+<div class="sec" id="sec-theory">
+  <div class="sh">
+    <div class="ic" style="background:linear-gradient(135deg,#7C4DFF,#B388FF);color:#fff;">&#128218;</div>
+    <div><h2>Теоретические основы</h2><p>Ключевые положения из дипломного исследования</p></div>
+  </div>
+  <div class="tg">
+    <div class="tk"><h3>&#128064; Особенности детей с ЗПР</h3><p>Для детей с задержкой психического развития характерно недоразвитие игровой деятельности, которое проявляется в стереотипности и однообразии действий, бедности эмоционального окраса и трудностях в общении. У детей с ЗПР нарушены психические процессы: память, внимание, мышление, речь. Сюжетно-ролевая игра является ведущим средством коррекции, так как в ней отчётливо проявляются знания детей об окружающем мире и их коммуникативные способности. Педагогическое руководство игрой детей с ЗПР требует системного подхода и поэтапного формирования всех компонентов игровой деятельности.</p></div>
+    <div class="tk"><h3>&#128300; Методология (Н.Я. Михайленко)</h3><p>Система работы опирается на исследования Н.Я. Михайленко и включает три последовательных этапа. Первый этап направлен на формирование базовых компонентов игры &mdash; положительного отношения к игрушкам, специфических игровых действий, схемы взаимодействия и действий замещения. Второй этап развивает самостоятельность: обучение планированию игры, речевому опосредованию деятельности и овладение ролевым поведением. Третий этап &mdash; обогащение тематического содержания и развитие речевого творчества. Пошаговое построение позволяет педагогу целенаправленно формировать все компоненты сюжетно-ролевой игры.</p></div>
+    <div class="tk"><h3>&#127942; Результаты эксперимента</h3><p>Экспериментальная работа проводилась на базе МАДОУ &laquo;Детский сад &numero; 23 г. Челябинска&raquo;. После реализации формирующего этапа у детей экспериментальной группы были зафиксированы положительные изменения: повышение уровня развития игровых умений, обогащение сюжетного содержания игр, развитие речевой активности, формирование навыков ролевого взаимодействия. Комплекс имеет практическую значимость и может использоваться педагогами в других дошкольных образовательных учреждениях. Перспективные направления: расширение тематики игр, разработка дополнительных упражнений для детей с различной степенью выраженности ЗПР.</p></div>
+  </div>
+  <div class="bib">
+    <h3>&#128214; Библиографический список</h3>
+    <ol>
+      <li>Борякова Н.Ю. К вопросу об особенностях игровой деятельности детей с задержкой психического развития // Дефектология. &mdash; 2013. &mdash; &numero; 4. &mdash; С. 52&ndash;58.</li>
+      <li>Выготский Л.С. Игра и её роль в психическом развитии ребёнка // Вопросы психологии. &mdash; 1966. &mdash; &numero; 6. &mdash; С. 62&ndash;76.</li>
+      <li>Журбина О.А. Особенности игровой деятельности детей старшего дошкольного возраста с ЗПР // Специальное образование. &mdash; 2015. &mdash; &numero; 2. &mdash; С. 38&ndash;45.</li>
+      <li>Лебединская К.С. Клинические варианты задержки психического развития // Дефектология. &mdash; 1980. &mdash; &numero; 3. &mdash; С. 3&ndash;11.</li>
+      <li>Марковская И.Ф. Задержка психического развития: клиническая и нейропсихологическая диагностика. &mdash; М.: Просвещение, 1993. &mdash; 208 с.</li>
+      <li>Михайленко Н.Я. Педагогические принципы организации сюжетной игры // Дошкольное воспитание. &mdash; 1989. &mdash; &numero; 4. &mdash; С. 23&ndash;29.</li>
+      <li>Поддъяков Н.Н. Мышление дошкольника. &mdash; М.: Педагогика, 1977. &mdash; 272 с.</li>
+      <li>Эльконин Д.Б. Психология игры. &mdash; М.: Владос, 1999. &mdash; 360 с.</li>
+    </ol>
+  </div>
+</div>
+
+<footer>
+  <p>Помаркова Елизавета Евгеньевна &nbsp;|&nbsp; ЮУрГГПУ, Колледж, 2026 &nbsp;|&nbsp; Специальность 44.02.04 &laquo;Специальное дошкольное образование&raquo;</p>
+  <p>Научный руководитель: Лукьянова Алёна Андреевна</p>
+</footer>
+</div>
+
+<!-- FIXED ACTION BUTTONS -->
+<button class="fab-up" id="upBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">&#9650;</button>
+
+<script>
+// Loading
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('ld').classList.add('off')},400);animC();});
+
+// Counters
+function animC(){document.querySelectorAll('.st-n').forEach(function(el){var tgt=+el.dataset.target,t0=performance.now();(function st(now){var p=Math.min((now-t0)/1100,1);el.textContent=Math.round((1-Math.pow(1-p,3))*tgt);if(p<1)requestAnimationFrame(st);})(t0);});}
+
+// NAV — scroll to section header, NOT to top
+document.querySelectorAll('#nav button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('#nav button').forEach(function(b){b.classList.remove('on');});
+    btn.classList.add('on');
+    var sid=btn.dataset.s;
+    document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on');});
+    var sec=document.getElementById('sec-'+sid);
+    sec.classList.add('on');
+    // Find the section-header inside the section and scroll to it
+    var hdr=sec.querySelector('.sh');
+    if(hdr){
+      var y=hdr.getBoundingClientRect().top+window.pageYOffset-70; // 70px for sticky nav
+      window.scrollTo({top:y,behavior:'smooth'});
+    } else {
+      sec.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+
+// Stage toggle
+function tglSt(h){h.closest('.sb2').classList.toggle('open');}
+
+// Game plan toggle
+function tglG(h){h.closest('.gp').classList.toggle('open');}
+
+// Exercise expand
+function tglE(btn){var c=btn.closest('.ec');c.classList.toggle('exp');var ex=c.classList.contains('exp');btn.innerHTML=ex?'&#9650; Свернуть':'&#9660; Подробнее';}
+
+// Filter
+var curStg=0;
+function setStage(s,btn){curStg=s;document.querySelectorAll('.fb .fbtn').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');applyF();}
+function applyF(){
+  var q=document.getElementById('exQ').value.toLowerCase().trim();
+  var vis=0;
+  document.querySelectorAll('#eg .ec').forEach(function(c){
+    var ms=curStg===0||+c.dataset.st===curStg;
+    var mq=!q||(c.dataset.q+' '+c.textContent.toLowerCase()).indexOf(q)!==-1;
+    if(ms&&mq){c.classList.remove('hid');vis++;}else{c.classList.add('hid');}
+  });
+  document.getElementById('nr').style.display=vis===0?'block':'none';
+}
+
+// Scroll top button
+window.addEventListener('scroll',function(){
+  document.getElementById('upBtn').classList.toggle('vis',window.scrollY>400);
+});
+
+// Print one card (exercise or game plan)
+function printCard(el){
+  var w=window.open('','_blank','width=800,height=600');
+  var title=el.querySelector('.ec-t,.gp-i h3').textContent;
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+title+'</title>');
+  w.document.write('<style>body{font-family:Nunito,sans-serif;padding:30px;color:#1A1833;line-height:1.75;max-width:700px;margin:0 auto;}h2{font-size:1.2rem;margin-bottom:12px;}.label{font-size:.76rem;font-weight:700;color:#5B52E0;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 4px;}.goal{font-weight:700;font-size:.95rem;margin-bottom:8px;}.desc{font-size:.9rem;color:#3D3A5C;}.stage-tag{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;margin-bottom:12px;}li{margin-bottom:6px;margin-left:18px;}ol{padding-left:0;list-style:none;counter-reset:s;}ol li{counter-increment:s;position:relative;padding:8px 8px 8px 40px;}ol li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:8px;background:#5B52E0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;}@media print{body{padding:20px;}}</style>');
+  w.document.write('</head><body>');
+  w.document.write(el.innerHTML);
+  w.document.write('</body></html>');
+  w.document.close();
+  setTimeout(function(){w.print();},300);
+}
+
+// Save one card as HTML
+function saveCard(el){
+  var title=el.querySelector('.ec-t,.gp-i h3').textContent.replace(/«|»/g,'').replace(/\s+/g,'_');
+  var w=window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+title+'</title>');
+  w.document.write('<style>body{font-family:Nunito,sans-serif;padding:30px;color:#1A1833;line-height:1.75;max-width:700px;margin:0 auto;}h2{font-size:1.2rem;margin-bottom:12px;}.label{font-size:.76rem;font-weight:700;color:#5B52E0;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 4px;}.goal{font-weight:700;font-size:.95rem;margin-bottom:8px;}.desc{font-size:.9rem;color:#3D3A5C;}li{margin-bottom:6px;margin-left:18px;}ol{padding-left:0;list-style:none;counter-reset:s;}ol li{counter-increment:s;position:relative;padding:8px 8px 8px 40px;}ol li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:8px;background:#5B52E0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;}.stage-tag{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;margin-bottom:12px;}</style>');
+  w.document.write('</head><body>');
+  w.document.write(el.innerHTML);
+  w.document.write('<scr'+'ipt>setTimeout(function(){var h=document.documentElement.outerHTML;var b=new Blob([h],{type:"text/html;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="'+title+'.html";document.body.appendChild(a);a.click();document.body.removeChild(a);window.close();},200);</scr'+'ipt>');
+  w.document.write('</body></html>');
+  w.document.close();
+}
+
+// Intersection observer for scroll animations
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target);}
+  });
+},{threshold:0.06,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.ec,.gp,.tk,.sb2').forEach(function(el){
+  el.style.opacity='0';el.style.transform='translateY(18px)';el.style.transition='opacity .45s ease, transform .45s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
